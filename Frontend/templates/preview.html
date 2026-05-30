@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Preview Questions | MCQ Converter
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='css/dashboard.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+        <div class="sidebar-header">
+
+            <h3>
+                MCQ Converter
+            </h3>
+
+        </div>
+
+        <ul class="sidebar-menu">
+
+            <li>
+                <a href="/dashboard">
+                    <i class="fas fa-home"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="/upload">
+                    <i class="fas fa-upload"></i>
+                    Upload
+                </a>
+            </li>
+
+            <li>
+                <a href="/preview">
+                    <i class="fas fa-eye"></i>
+                    Preview
+                </a>
+            </li>
+
+            <li>
+                <a href="/history">
+                    <i class="fas fa-history"></i>
+                    History
+                </a>
+            </li>
+
+            <li>
+                <a href="/settings">
+                    <i class="fas fa-cog"></i>
+                    Settings
+                </a>
+            </li>
+
+            <li>
+                <a href="/logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </a>
+            </li>
+
+        </ul>
+
+    </div>
+
+    <!-- Main Content -->
+
+    <div class="main-content">
+
+        <div class="topbar">
+
+            <h2>
+                Question Preview
+            </h2>
+
+        </div>
+
+        <!-- Search -->
+
+        <div class="card mb-3">
+
+            <input type="text"
+                   id="searchQuestion"
+                   class="form-control"
+                   placeholder="Search Question...">
+
+        </div>
+
+        <!-- Statistics -->
+
+        <div class="card mb-3">
+
+            <h4>
+
+                Total Questions :
+
+                <span id="totalQuestions">
+                    {{ questions|length }}
+                </span>
+
+            </h4>
+
+        </div>
+
+        <!-- Questions List -->
+
+        {% if questions %}
+
+            {% for question in questions %}
+
+            <div class="card mb-3 question-card"
+                 id="question-{{ question.id }}">
+
+                <div class="card-header">
+
+                    <strong>
+
+                        Q{{ loop.index }}
+
+                    </strong>
+
+                </div>
+
+                <div class="card-body">
+
+                    <p>
+
+                        {{ question.question_text }}
+
+                    </p>
+
+                    <hr>
+
+                    <p>
+
+                        <strong>A.</strong>
+
+                        {{ question.option_a }}
+
+                    </p>
+
+                    <p>
+
+                        <strong>B.</strong>
+
+                        {{ question.option_b }}
+
+                    </p>
+
+                    <p>
+
+                        <strong>C.</strong>
+
+                        {{ question.option_c }}
+
+                    </p>
+
+                    <p>
+
+                        <strong>D.</strong>
+
+                        {{ question.option_d }}
+
+                    </p>
+
+                    <hr>
+
+                    <p>
+
+                        <strong>
+                            Correct Answer :
+                        </strong>
+
+                        <span id="answer-{{ question.id }}">
+
+                            {{ question.correct_option }}
+
+                        </span>
+
+                    </p>
+
+                    <p>
+
+                        <strong>
+                            Difficulty :
+                        </strong>
+
+                        <span class="difficulty">
+
+                            {{ question.difficulty }}
+
+                        </span>
+
+                    </p>
+
+                    <button class="btn btn-primary"
+                            onclick="editAnswer('{{ question.id }}')">
+
+                        Edit Answer
+
+                    </button>
+
+                    <button class="btn btn-danger"
+                            onclick="deleteQuestion('{{ question.id }}')">
+
+                        Delete
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="card">
+
+                <h3 class="text-center">
+
+                    No Questions Found
+
+                </h3>
+
+            </div>
+
+        {% endif %}
+
+        <!-- Action Buttons -->
+
+        <div class="card text-center">
+
+            <button class="btn btn-success"
+                    onclick="exportPreview()">
+
+                Generate Excel
+
+            </button>
+
+            <button class="btn btn-warning"
+                    onclick="printQuestions()">
+
+                Print
+
+            </button>
+
+            <button class="btn btn-primary"
+                    onclick="showStatistics()">
+
+                Statistics
+
+            </button>
+
+        </div>
+
+        <!-- Footer -->
+
+        <div class="footer">
+
+            <p>
+
+                © 2026 MCQ Converter System
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static',
+    filename='js/preview.js') }}"></script>
+
+</body>
+
+</html>

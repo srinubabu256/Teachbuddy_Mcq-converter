@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Dashboard | MCQ Converter
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='css/dashboard.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+        <div class="sidebar-header">
+
+            <h3>
+                MCQ Converter
+            </h3>
+
+        </div>
+
+        <ul class="sidebar-menu">
+
+            <li>
+                <a href="/dashboard">
+                    <i class="fas fa-home"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="/upload">
+                    <i class="fas fa-upload"></i>
+                    Upload Documents
+                </a>
+            </li>
+
+            <li>
+                <a href="/preview">
+                    <i class="fas fa-eye"></i>
+                    Preview Questions
+                </a>
+            </li>
+
+            <li>
+                <a href="/history">
+                    <i class="fas fa-history"></i>
+                    History
+                </a>
+            </li>
+
+            <li>
+                <a href="/settings">
+                    <i class="fas fa-cog"></i>
+                    Settings
+                </a>
+            </li>
+
+            <li>
+                <a href="/logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </a>
+            </li>
+
+        </ul>
+
+    </div>
+
+    <!-- Main Content -->
+
+    <div class="main-content">
+
+        <!-- Topbar -->
+
+        <div class="topbar">
+
+            <h2>
+                Dashboard
+            </h2>
+
+        </div>
+
+        <!-- Dashboard Cards -->
+
+        <div class="cards">
+
+            <div class="dashboard-card">
+
+                <h4>
+                    Total Documents
+                </h4>
+
+                <h1>
+                    {{ total_documents }}
+                </h1>
+
+            </div>
+
+            <div class="dashboard-card">
+
+                <h4>
+                    Total Questions
+                </h4>
+
+                <h1>
+                    {{ total_questions }}
+                </h1>
+
+            </div>
+
+            <div class="dashboard-card">
+
+                <h4>
+                    Excel Files
+                </h4>
+
+                <h1>
+                    {{ total_exports }}
+                </h1>
+
+            </div>
+
+            <div class="dashboard-card">
+
+                <h4>
+                    Active Users
+                </h4>
+
+                <h1>
+                    1
+                </h1>
+
+            </div>
+
+        </div>
+
+        <!-- Statistics Section -->
+
+        <div class="statistics">
+
+            <h3>
+                System Statistics
+            </h3>
+
+            <table class="table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Category
+                        </th>
+
+                        <th>
+                            Count
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+
+                        <td>
+                            Documents Uploaded
+                        </td>
+
+                        <td>
+                            {{ total_documents }}
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>
+                            Questions Extracted
+                        </td>
+
+                        <td>
+                            {{ total_questions }}
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>
+                            Excel Files Generated
+                        </td>
+
+                        <td>
+                            {{ total_exports }}
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- Recent Uploads -->
+
+        <div class="recent-uploads">
+
+            <h3>
+                Recent Uploads
+            </h3>
+
+            <table class="table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            File Name
+                        </th>
+
+                        <th>
+                            Questions
+                        </th>
+
+                        <th>
+                            Date
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% if recent_documents %}
+
+                        {% for doc in recent_documents %}
+
+                        <tr>
+
+                            <td>
+                                {{ doc.file_name }}
+                            </td>
+
+                            <td>
+                                {{ doc.total_questions }}
+                            </td>
+
+                            <td>
+                                {{ doc.upload_date }}
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <tr>
+
+                            <td colspan="3"
+                                class="text-center">
+
+                                No Documents Found
+
+                            </td>
+
+                        </tr>
+
+                    {% endif %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- Footer -->
+
+        <div class="footer">
+
+            <p>
+
+                © 2026 MCQ Converter System
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static',
+    filename='js/app.js') }}"></script>
+
+</body>
+
+</html>

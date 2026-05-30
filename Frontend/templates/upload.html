@@ -1,0 +1,300 @@
+<!DOCTYPE html><html><body><h2>Upload</h2></body></html><!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Upload Documents | MCQ Converter
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='css/upload.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+        <div class="sidebar-header">
+
+            <h3>
+                MCQ Converter
+            </h3>
+
+        </div>
+
+        <ul class="sidebar-menu">
+
+            <li>
+                <a href="/dashboard">
+                    <i class="fas fa-home"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="/upload">
+                    <i class="fas fa-upload"></i>
+                    Upload
+                </a>
+            </li>
+
+            <li>
+                <a href="/preview">
+                    <i class="fas fa-eye"></i>
+                    Preview
+                </a>
+            </li>
+
+            <li>
+                <a href="/history">
+                    <i class="fas fa-history"></i>
+                    History
+                </a>
+            </li>
+
+            <li>
+                <a href="/settings">
+                    <i class="fas fa-cog"></i>
+                    Settings
+                </a>
+            </li>
+
+            <li>
+                <a href="/logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </a>
+            </li>
+
+        </ul>
+
+    </div>
+
+    <!-- Main Content -->
+
+    <div class="main-content">
+
+        <div class="topbar">
+
+            <h2>
+                Upload MCQ Documents
+            </h2>
+
+        </div>
+
+        <!-- Upload Card -->
+
+        <div class="upload-card">
+
+            <h2>
+                Upload DOCX / PDF Files
+            </h2>
+
+            <form id="uploadForm"
+                  action="/upload"
+                  method="POST"
+                  enctype="multipart/form-data">
+
+                <!-- Upload Box -->
+
+                <div class="upload-box"
+                     id="uploadBox">
+
+                    <div class="upload-icon">
+
+                        <i class="fas fa-cloud-upload-alt"></i>
+
+                    </div>
+
+                    <h3>
+                        Drag & Drop Files Here
+                    </h3>
+
+                    <p>
+                        Supported Files:
+                        DOCX, PDF
+                    </p>
+
+                    <input type="file"
+                           id="fileInput"
+                           name="files"
+                           multiple
+                           class="file-input">
+
+                    <button type="button"
+                            class="choose-btn"
+                            onclick="document.getElementById('fileInput').click()">
+
+                        Choose Files
+
+                    </button>
+
+                </div>
+
+                <!-- Selected Files -->
+
+                <div class="file-list"
+                     id="fileList">
+
+                </div>
+
+                <!-- Progress Bar -->
+
+                <div class="progress-container">
+
+                    <div class="progress">
+
+                        <div class="progress-bar"
+                             id="progressBar">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Buttons -->
+
+                <div class="action-buttons">
+
+                    <button type="button"
+                            class="upload-btn"
+                            onclick="uploadFiles()">
+
+                        <i class="fas fa-upload"></i>
+
+                        Upload
+
+                    </button>
+
+                    <button type="submit"
+                            class="generate-btn">
+
+                        <i class="fas fa-file-excel"></i>
+
+                        Generate Excel
+
+                    </button>
+
+                    <button type="button"
+                            class="reset-btn"
+                            onclick="resetUpload()">
+
+                        <i class="fas fa-trash"></i>
+
+                        Reset
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+        <!-- Upload Summary -->
+
+        <div class="summary-card">
+
+            <h3>
+                Upload Summary
+            </h3>
+
+            <div class="summary-item">
+
+                <span>
+                    Supported Formats
+                </span>
+
+                <span>
+                    DOCX, PDF
+                </span>
+
+            </div>
+
+            <div class="summary-item">
+
+                <span>
+                    Maximum File Size
+                </span>
+
+                <span>
+                    20 MB
+                </span>
+
+            </div>
+
+            <div class="summary-item">
+
+                <span>
+                    Output Format
+                </span>
+
+                <span>
+                    Excel (.xlsx)
+                </span>
+
+            </div>
+
+        </div>
+
+        <!-- Loader -->
+
+        <div id="loader"
+             style="display:none;
+             position:fixed;
+             top:0;
+             left:0;
+             width:100%;
+             height:100%;
+             background:rgba(0,0,0,0.5);
+             justify-content:center;
+             align-items:center;
+             color:white;
+             font-size:24px;
+             z-index:9999;">
+
+            Processing...
+
+        </div>
+
+        <!-- Footer -->
+
+        <div class="footer">
+
+            <p>
+
+                © 2026 MCQ Converter System
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static',
+    filename='js/app.js') }}"></script>
+
+    <script src="{{ url_for('static',
+    filename='js/upload.js') }}"></script>
+
+</body>
+
+</html>

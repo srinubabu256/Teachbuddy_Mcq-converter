@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        History | MCQ Converter
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='css/dashboard.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+        <div class="sidebar-header">
+
+            <h3>
+                MCQ Converter
+            </h3>
+
+        </div>
+
+        <ul class="sidebar-menu">
+
+            <li>
+                <a href="/dashboard">
+                    <i class="fas fa-home"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="/upload">
+                    <i class="fas fa-upload"></i>
+                    Upload Documents
+                </a>
+            </li>
+
+            <li>
+                <a href="/history">
+                    <i class="fas fa-history"></i>
+                    History
+                </a>
+            </li>
+
+            <li>
+                <a href="/settings">
+                    <i class="fas fa-cog"></i>
+                    Settings
+                </a>
+            </li>
+
+            <li>
+                <a href="/logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </a>
+            </li>
+
+        </ul>
+
+    </div>
+
+    <!-- Main Content -->
+
+    <div class="main-content">
+
+        <div class="topbar">
+
+            <h2>
+                Upload History
+            </h2>
+
+        </div>
+
+        <!-- Search -->
+
+        <div class="card mb-3">
+
+            <input type="text"
+                   id="historySearch"
+                   class="form-control"
+                   placeholder="Search File Name...">
+
+        </div>
+
+        <!-- History Table -->
+
+        <div class="card">
+
+            <table class="table"
+                   id="historyTable">
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th>File Name</th>
+
+                        <th>Total Questions</th>
+
+                        <th>Upload Date</th>
+
+                        <th>Excel File</th>
+
+                        <th>Download</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% if history %}
+
+                        {% for item in history %}
+
+                        <tr>
+
+                            <td>
+                                {{ item.id }}
+                            </td>
+
+                            <td>
+                                {{ item.file_name }}
+                            </td>
+
+                            <td>
+                                {{ item.total_questions }}
+                            </td>
+
+                            <td>
+                                {{ item.upload_date }}
+                            </td>
+
+                            <td>
+                                {{ item.excel_file_name }}
+                            </td>
+
+                            <td>
+
+                                <a href="/download/{{ item.id }}"
+                                   class="btn btn-success">
+
+                                    <i class="fas fa-download"></i>
+
+                                    Download
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <tr>
+
+                            <td colspan="6"
+                                class="text-center">
+
+                                No History Found
+
+                            </td>
+
+                        </tr>
+
+                    {% endif %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- Footer -->
+
+        <div class="footer">
+
+            <p>
+                © 2026 MCQ Converter System
+            </p>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        const searchInput =
+            document.getElementById(
+                "historySearch"
+            );
+
+        searchInput.addEventListener(
+            "keyup",
+            function(){
+
+                const value =
+                    this.value.toLowerCase();
+
+                const rows =
+                    document.querySelectorAll(
+                        "#historyTable tbody tr"
+                    );
+
+                rows.forEach(row => {
+
+                    const text =
+                        row.innerText
+                        .toLowerCase();
+
+                    if(
+                        text.includes(value)
+                    ){
+
+                        row.style.display =
+                            "";
+
+                    }else{
+
+                        row.style.display =
+                            "none";
+
+                    }
+
+                });
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

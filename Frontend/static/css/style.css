@@ -1,0 +1,363 @@
+/* ====================================
+   GLOBAL CSS
+==================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f4f6f9;
+    color:#333;
+    min-height:100vh;
+}
+
+/* =========================
+   LINKS
+========================= */
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+/* =========================
+   LISTS
+========================= */
+
+ul{
+    list-style:none;
+    padding:0;
+    margin:0;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+
+.container{
+    width:90%;
+    margin:auto;
+}
+
+.container-fluid{
+    width:100%;
+    padding:0 20px;
+}
+
+/* =========================
+   HEADINGS
+========================= */
+
+h1{
+    font-size:36px;
+}
+
+h2{
+    font-size:30px;
+}
+
+h3{
+    font-size:24px;
+}
+
+h4{
+    font-size:20px;
+}
+
+h5{
+    font-size:18px;
+}
+
+h6{
+    font-size:16px;
+}
+
+/* =========================
+   CARD
+========================= */
+
+.card{
+    background:#fff;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.08);
+}
+
+.card-header{
+    margin-bottom:15px;
+}
+
+.card-title{
+    font-size:20px;
+    font-weight:600;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.btn{
+    display:inline-block;
+    padding:10px 20px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn-primary{
+    background:#2563eb;
+    color:white;
+}
+
+.btn-primary:hover{
+    background:#1d4ed8;
+}
+
+.btn-success{
+    background:#16a34a;
+    color:white;
+}
+
+.btn-success:hover{
+    background:#15803d;
+}
+
+.btn-danger{
+    background:#dc2626;
+    color:white;
+}
+
+.btn-danger:hover{
+    background:#b91c1c;
+}
+
+.btn-warning{
+    background:#f59e0b;
+    color:white;
+}
+
+.btn-warning:hover{
+    background:#d97706;
+}
+
+/* =========================
+   FORMS
+========================= */
+
+.form-group{
+    margin-bottom:15px;
+}
+
+label{
+    display:block;
+    margin-bottom:5px;
+    font-weight:600;
+}
+
+.form-control{
+    width:100%;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    outline:none;
+}
+
+.form-control:focus{
+    border-color:#2563eb;
+}
+
+/* =========================
+   TABLE
+========================= */
+
+.table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.table th{
+    background:#2563eb;
+    color:white;
+    padding:12px;
+}
+
+.table td{
+    padding:12px;
+    border:1px solid #ddd;
+}
+
+.table tr:nth-child(even){
+    background:#f8fafc;
+}
+
+/* =========================
+   ALERTS
+========================= */
+
+.alert{
+    padding:12px;
+    border-radius:6px;
+    margin-bottom:15px;
+}
+
+.alert-success{
+    background:#dcfce7;
+    color:#166534;
+}
+
+.alert-danger{
+    background:#fee2e2;
+    color:#991b1b;
+}
+
+.alert-warning{
+    background:#fef3c7;
+    color:#92400e;
+}
+
+/* =========================
+   BADGES
+========================= */
+
+.badge{
+    padding:5px 10px;
+    border-radius:20px;
+    font-size:12px;
+}
+
+.badge-success{
+    background:#16a34a;
+    color:white;
+}
+
+.badge-danger{
+    background:#dc2626;
+    color:white;
+}
+
+.badge-warning{
+    background:#f59e0b;
+    color:white;
+}
+
+/* =========================
+   MARGIN
+========================= */
+
+.mt-1{margin-top:10px;}
+.mt-2{margin-top:20px;}
+.mt-3{margin-top:30px;}
+.mt-4{margin-top:40px;}
+.mt-5{margin-top:50px;}
+
+.mb-1{margin-bottom:10px;}
+.mb-2{margin-bottom:20px;}
+.mb-3{margin-bottom:30px;}
+.mb-4{margin-bottom:40px;}
+.mb-5{margin-bottom:50px;}
+
+/* =========================
+   PADDING
+========================= */
+
+.p-1{padding:10px;}
+.p-2{padding:20px;}
+.p-3{padding:30px;}
+.p-4{padding:40px;}
+
+/* =========================
+   TEXT
+========================= */
+
+.text-center{
+    text-align:center;
+}
+
+.text-right{
+    text-align:right;
+}
+
+.text-left{
+    text-align:left;
+}
+
+.text-primary{
+    color:#2563eb;
+}
+
+.text-success{
+    color:#16a34a;
+}
+
+.text-danger{
+    color:#dc2626;
+}
+
+.text-warning{
+    color:#f59e0b;
+}
+
+/* =========================
+   FLEX
+========================= */
+
+.d-flex{
+    display:flex;
+}
+
+.justify-between{
+    justify-content:space-between;
+}
+
+.justify-center{
+    justify-content:center;
+}
+
+.align-center{
+    align-items:center;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer{
+    margin-top:30px;
+    background:white;
+    padding:15px;
+    text-align:center;
+    box-shadow:0 2px 8px rgba(0,0,0,0.05);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:768px){
+
+    .container{
+        width:95%;
+    }
+
+    .table{
+        display:block;
+        overflow-x:auto;
+    }
+
+    h1{
+        font-size:28px;
+    }
+
+    h2{
+        font-size:24px;
+    }
+}

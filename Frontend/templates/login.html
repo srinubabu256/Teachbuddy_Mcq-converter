@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Login | MCQ Converter
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+
+        body{
+            background:#f4f6f9;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        .login-container{
+            width:450px;
+            background:#ffffff;
+            padding:40px;
+            border-radius:15px;
+            box-shadow:0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .logo{
+            text-align:center;
+            margin-bottom:25px;
+        }
+
+        .logo i{
+            font-size:60px;
+            color:#2563eb;
+        }
+
+        .logo h2{
+            margin-top:10px;
+            color:#2563eb;
+        }
+
+        .form-group{
+            margin-bottom:20px;
+        }
+
+        .form-group label{
+            font-weight:600;
+            margin-bottom:8px;
+            display:block;
+        }
+
+        .input-group{
+            position:relative;
+        }
+
+        .input-group i{
+            position:absolute;
+            left:15px;
+            top:14px;
+            color:#777;
+        }
+
+        .input-group input{
+            width:100%;
+            padding:12px 12px 12px 45px;
+            border:1px solid #ccc;
+            border-radius:8px;
+            outline:none;
+        }
+
+        .input-group input:focus{
+            border-color:#2563eb;
+        }
+
+        .login-btn{
+            width:100%;
+            background:#2563eb;
+            color:white;
+            border:none;
+            padding:12px;
+            border-radius:8px;
+            cursor:pointer;
+            font-size:16px;
+        }
+
+        .login-btn:hover{
+            background:#1d4ed8;
+        }
+
+        .footer-text{
+            text-align:center;
+            margin-top:20px;
+            color:#666;
+            font-size:14px;
+        }
+
+        .error-message{
+            background:#fee2e2;
+            color:#991b1b;
+            padding:10px;
+            border-radius:6px;
+            margin-bottom:15px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="logo">
+
+            <i class="fas fa-file-excel"></i>
+
+            <h2>
+                MCQ Converter
+            </h2>
+
+        </div>
+
+        {% with messages =
+        get_flashed_messages() %}
+
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <div class="error-message">
+
+                    {{ message }}
+
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+        {% endwith %}
+
+        <form method="POST"
+              action="/login">
+
+            <div class="form-group">
+
+                <label>
+                    Username
+                </label>
+
+                <div class="input-group">
+
+                    <i class="fas fa-user"></i>
+
+                    <input type="text"
+                           name="username"
+                           placeholder="Enter Username"
+                           required>
+
+                </div>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    Password
+                </label>
+
+                <div class="input-group">
+
+                    <i class="fas fa-lock"></i>
+
+                    <input type="password"
+                           name="password"
+                           placeholder="Enter Password"
+                           required>
+
+                </div>
+
+            </div>
+
+            <button type="submit"
+                    class="login-btn">
+
+                <i class="fas fa-sign-in-alt"></i>
+
+                Login
+
+            </button>
+
+        </form>
+
+        <div class="footer-text">
+
+            MCQ Document To Excel Converter
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
