@@ -1,4 +1,4 @@
-# MCQ Document to Excel Converter
+# Srinubabu MCQ Document to Excel Converter
 
 ## 🚀 Overview
 The **MCQ Document to Excel Converter** is an automated web application designed to drastically reduce the time spent on manual data entry. It takes Word documents (`.docx`) containing Multiple Choice Questions (MCQs) prepared by trainers, parses the content, and automatically converts them into a structured Excel (`.xlsx`) format. 
